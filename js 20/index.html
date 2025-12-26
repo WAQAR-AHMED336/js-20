@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Assignment</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#f5f5f5;
+}
+.box{
+  background:white;
+  padding:15px;
+  margin:12px 0;
+  border-left:6px solid #4CAF50;
+  border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+h2{
+  margin:0 0 8px 0;
+  color:#4CAF50;
+  font-size:18px;
+}
+.result{
+  padding-top:5px;
+}
+</style>
+
+</head>
+<body>
+
+<script>
+
+
+function showResult(title, value){
+  document.write(
+    `<div class="box">
+       <h2>${title}</h2>
+       <div class="result">${value}</div>
+     </div>`
+  );
+}
+
+
+
+function showDateTime() {
+  const now = new Date();
+  showResult("1) Current Date & Time", now);
+}
+showDateTime();
+
+
+
+function greetUser(first, last){
+  const name = first + " " + last;
+  showResult("2) Greeting User", "WAQAR  " + name);
+}
+greetUser("AHMED ", "MUGHAL");
+
+
+
+function addNumbers(a,b){
+  return a + b;
+}
+showResult("3) Sum of Numbers", addNumbers(4,7));
+
+
+function calculator(num1,num2,op){
+  let r;
+  if(op==="+") r=num1+num2;
+  else if(op==="-") r=num1-num2;
+  else if(op==="*") r=num1*num2;
+  else if(op==="/") r=num1/num2;
+  else r="Invalid";
+
+  showResult("4) Calculator Result", r);
+}
+calculator(10,1,"+");
+
+
+
+function square(n){
+  return n*n;
+}
+showResult("5) Square of 6", square(6));
+
+
+
+function factorial(n){
+  let r=1;
+  for(let i=1;i<=n;i++) r*=i;
+  return r;
+}
+showResult("6) Factorial of 5", factorial(5));
+
+function displayCounting(s,e){
+  let list="";
+  for(let i=s;i<=e;i++) list+= i + " ";
+  showResult("7) Counting 1 to 10", list);
+}
+displayCounting(1,10);
+
+
+
+function calculateHypotenuse(base,perp){
+
+  function calculateSquare(x){
+    return x*x;
+  }
+
+  const h = Math.sqrt(
+    calculateSquare(base)+calculateSquare(perp)
+  );
+
+  showResult("8) Hypotenuse", h);
+}
+calculateHypotenuse(3,4);
+
+
+
+function areaRectangleValue(w,h){ return w*h; }
+let w=6, h=9;
+
+showResult(
+  "9) Area of Rectangle",
+  "Values: "+areaRectangleValue(5,8)+
+  "<br>Variables: "+areaRectangleValue(w,h)
+);
+
+
+function isPalindrome(str){
+  let c=str.toLowerCase().replace(/ /g,"");
+  return c===c.split("").reverse().join("");
+}
+showResult("10) Palindrome (madam)", isPalindrome("madam"));
+
+
+function titleCase(txt){
+  let words=txt.split(" ");
+  for(let i=0;i<words.length;i++){
+    words[i]=words[i].charAt(0).toUpperCase()+words[i].slice(1);
+  }
+  return words.join(" ");
+}
+showResult("11) Title Case", titleCase("the quick brown fox"));
+
+
+function longestWord(str){
+  let words=str.split(" ");
+  let long=words[0];
+  for(let i=1;i<words.length;i++){
+    if(words[i].length>long.length) long=words[i];
+  }
+  return long;
+}
+showResult("12) Longest Word", longestWord("Web Development Tutorial"));
+
+
+
+function countLetter(str,letter){
+  let c=0;
+  for(let i=0;i<str.length;i++){
+    if(str[i].toLowerCase()===letter.toLowerCase()) c++;
+  }
+  return c;
+}
+showResult("13) Letter Count (o)", countLetter("JSResourceS.com","o"));
+
+
+
+function calcCircumference(r){
+  return 2 * Math.PI * r;
+}
+
+function calcArea(r){
+  return Math.PI * r * r;
+}
+
+showResult("14) Circle Circumference", calcCircumference(5));
+showResult("14) Circle Area", calcArea(5));
+
+</script>
+
+</body>
+</html>
